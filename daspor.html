@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رحلة التحرر من التدخين</title>
+    <link rel="stylesheet" href="dasbor.css">
+    <!-- استدعاء خط القاهرة -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- الهيدر الرئيسي -->
+    <header class="top-header">
+        <div class="menu-icon">☰</div>
+        <div class="title-container">
+            <h1>رحلة التحرر من التدخين 🍃</h1>
+            <p>كل نفس بدون تدخين هو حياة أفضل 🤍</p>
+        </div>
+        <div class="notification-icon">🔔<span class="badge-dot">1</span></div>
+    </header>
+
+    <!-- الحاوية الرئيسية للوحة التحكم -->
+    <div class="dashboard-grid">
+
+        <!-- الدائرة المركزية (عدد الأيام) -->
+        <div class="card center-card">
+            <div class="progress-circle">
+                <div class="inner-circle">
+                    <span class="no-smoking-icon">🚭</span>
+                    <p>أنت الآن في</p>
+                    <h2 id="current-days">0</h2> <!-- رجعت صفر والـ id مظبوط -->
+                    <p>يوماً</p>
+                </div>
+            </div>
+            <div class="status-badge">ممتاز! استمر</div>
+        </div>
+
+        <!-- الوقت منذ آخر سيجارة وزر الطوارئ -->
+        <div class="card time-card">
+            <div class="time-header">
+                <h3>الوقت منذ آخر سيجارة 🕒</h3>
+            </div>
+            <div class="time-display">
+                <!-- تم ضبط IDs العداد عشان يشتغل لايف بالثواني -->
+                <div class="time-box">
+                    <span class="time-num" id="days-display">0</span>
+                    <span class="time-label">يوم</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-num" id="hours-display">0</span>
+                    <span class="time-label">ساعة</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-num" id="minutes-display">0</span>
+                    <span class="time-label">دقيقة</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-num" id="seconds-display">0</span>
+                    <span class="time-label">ثانية</span>
+                </div>
+            </div>
+            <!-- زر الطوارئ -->
+            <button class="emergency-btn">
+                🚨 زر الطوارئ
+                <span>أحتاج مساعدة الآن</span>
+            </button>
+        </div>
+
+        <!-- شريط الإنجازات (عرض كامل) -->
+        <div class="card achievements-row">
+            <h3>إنجازاتك حتى الآن</h3>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="icon green-icon">🏆</div>
+                    <p>الهدف القادم</p>
+                    <!-- الـ id هنا اتظبط لـ next-goal -->
+                    <h4 id="next-goal">7 أيام</h4> 
+                </div>
+                <div class="stat-item">
+                    <div class="icon red-icon">🚭</div>
+                    <p>سجائر لم تدخنها</p>
+                    <!-- الـ id هنا اتظبط لـ cigarettes-saved -->
+                    <h4><span id="cigarettes-saved">0</span> سيجارة</h4>
+                </div>
+                <div class="stat-item">
+                    <div class="icon green-icon">💵</div>
+                    <p>المال الذي وفرته</p>
+                    <h4 id="money-saved-header">0.00 جنيه</h4>
+                </div>
+            </div>
+        </div>
+
+        <!-- حاسبة المال الموفر -->
+        <div class="card calculator-card">
+            <h3>المال الذي وفرته 🧮</h3>
+            <div class="calc-group">
+                <label>سعر العلبة (جنيه)</label>
+                <input type="number" id="pack-price" value="60" oninput="calculateSavings()">
+            </div>
+            <div class="calc-group">
+                <label>عدد العلب في اليوم</label>
+                <input type="number" id="packs-per-day" value="1" oninput="calculateSavings()">
+            </div>
+            <div class="calc-result">
+                <p>إجمالي ما وفرته حتى الآن</p>
+                <h2 id="total-money">0.00 <span>جنيه</span></h2>
+            </div>
+        </div>
+
+        <!-- قسم الأوسمة -->
+        <div class="card badges-card">
+            <h3>أوسمتي 🏅</h3>
+            <div class="badge-list">
+                <div class="badge-item" id="badge-7">
+                    <div class="badge-icon locked">🔒</div>
+                    <div class="badge-info">
+                        <h4>7 أيام</h4>
+                        <p>وسام أول خطوة</p>
+                    </div>
+                </div>
+                <div class="badge-item" id="badge-21">
+                    <div class="badge-icon locked">🔒</div>
+                    <div class="badge-info">
+                        <h4>21 يوم</h4>
+                        <p>وسام الإرادة</p>
+                    </div>
+                </div>
+                <div class="badge-item" id="badge-50">
+                    <div class="badge-icon locked">🔒</div>
+                    <div class="badge-info">
+                        <h4>50 يوم</h4>
+                        <p>وسام نصف الطريق</p>
+                    </div>
+                </div>
+                <div class="badge-item" id="badge-100">
+                    <div class="badge-icon locked">🔒</div>
+                    <div class="badge-info">
+                        <h4>100 يوم</h4>
+                        <p>وسام التحرر</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- نافذة المتابعة اليومية (Modal) -->
+    <div id="daily-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>عملت ايه النهارده يا بطل؟ 💪</h2>
+            
+            <div id="modal-buttons" class="modal-buttons">
+                <button class="btn-success" onclick="dailySuccess()">تمام ما شربتش ✅</button>
+                <button class="btn-danger" onclick="showFailReason()">لا، ضعفت ❌</button>
+            </div>
+
+            <div id="fail-section" class="hidden">
+                <p>إيه السبب اللي خلاك تضعف؟ (الفضفضة بتساعد)</p>
+                <textarea id="fail-reason" rows="4" placeholder="اكتب السبب بصراحة..."></textarea>
+                <button class="btn-submit-fail" onclick="submitFail()">إرسال</button>
+            </div>
+            
+            <!-- رسالة التشجيع اللي بتظهر بعد الاختيار -->
+            <div id="modal-message" class="hidden message-box"></div>
+            
+            <button class="btn-close hidden" id="close-modal-btn" onclick="closeModal()">إغلاق ومتابعة</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

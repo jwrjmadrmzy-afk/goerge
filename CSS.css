@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background-color: #0f172a; /* كحلي غامق جداً مريح للعين */
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.card {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 100%;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.title {
+    color: #10b981; /* أخضر زمردي يعبر عن الأمل والتغيير */
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.subtitle {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    position: relative; /* مهم جداً عشان القائمة تفتح تحت الزرار بالظبط */
+}
+
+.label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #e2e8f0;
+}
+
+/* زرار فتح القائمة الرئيسية */
+.dropdown-trigger {
+    width: 100%;
+    padding: 14px;
+    background-color: #334155;
+    border: 1px solid #475569;
+    border-radius: 12px;
+    color: #f8fafc;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.dropdown-trigger:hover {
+    border-color: #10b981;
+}
+
+/* كلاس لإخفاء القائمة في البداية */
+.hidden {
+    display: none;
+}
+
+/* جدول العادات اللي بيفتح لما ندوس على الزرار */
+.habits-table {
+    margin-top: 8px;
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+}
+
+/* صفوف الجدول */
+.habit-row {
+    padding: 14px;
+    border-bottom: 1px solid #1e293b;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* إزالة الخط من آخر صف في الجدول */
+.habit-row:last-child {
+    border-bottom: none;
+}
+
+/* لما الماوس يعدي على صف من العادات */
+.habit-row:hover {
+    background-color: rgba(16, 185, 129, 0.15);
+    color: #10b981;
+    padding-right: 20px; /* حركة ناعمة تزق النص سنة لليمين */
+}
+
+.textarea-field {
+    width: 100%;
+    padding: 14px;
+    background-color: #334155;
+    border: 1px solid #475569;
+    border-radius: 12px;
+    color: white;
+    font-size: 14px;
+    resize: none;
+    transition: border-color 0.3s ease;
+}
+
+.textarea-field:focus {
+    outline: none;
+    border-color: #10b981;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 15px;
+    background-color: #10b981;
+    color: #022c22;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    margin-top: 10px;
+}
+
+.btn-submit:hover {
+    background-color: #059669;
+}
+
+.btn-submit:active {
+    transform: scale(0.98);
+}

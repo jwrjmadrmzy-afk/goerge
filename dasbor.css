@@ -1,0 +1,268 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background-color: #f3f4f6; /* لون خلفية رمادي فاتح جداً */
+    color: #1f2937;
+    padding-bottom: 80px;
+}
+
+/* الهيدر */
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.title-container h1 {
+    font-size: 20px;
+    color: #065f46; /* أخضر غامق */
+    text-align: center;
+}
+
+.title-container p {
+    font-size: 12px;
+    color: #6b7280;
+    text-align: center;
+}
+
+.notification-icon {
+    position: relative;
+    font-size: 20px;
+}
+
+.badge-dot {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: #ef4444;
+    color: white;
+    border-radius: 50%;
+    font-size: 10px;
+    padding: 2px 6px;
+}
+
+/* التخطيط الشبكي */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* الكروت العامة */
+.card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+/* دائرة التقدم */
+.center-card {
+    grid-column: span 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.progress-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: conic-gradient(#10b981 75%, #e5e7eb 0deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.inner-circle {
+    width: 130px;
+    height: 130px;
+    background: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.inner-circle h2 {
+    font-size: 40px;
+    color: #10b981;
+    line-height: 1;
+}
+
+.status-badge {
+    background-color: #10b981;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* كارت الوقت والطوارئ */
+.time-display {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0;
+}
+
+.time-box {
+    text-align: center;
+}
+
+.time-num {
+    display: block;
+    font-size: 24px;
+    font-weight: bold;
+    color: #10b981;
+}
+
+.emergency-btn {
+    width: 100%;
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.emergency-btn span {
+    font-size: 12px;
+    font-weight: normal;
+}
+
+/* الإنجازات */
+.achievements-row {
+    grid-column: span 2;
+}
+
+.stats-grid {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.stat-item h4 {
+    color: #10b981;
+    font-size: 18px;
+}
+
+/* الحاسبة */
+.calc-group {
+    margin-top: 15px;
+}
+
+.calc-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    margin-top: 5px;
+    text-align: center;
+}
+
+.calc-result {
+    text-align: center;
+    margin-top: 20px;
+    color: #10b981;
+}
+
+/* الأوسمة */
+.badge-item {
+    display: flex;
+    align-items: center;
+    margin-top: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.badge-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 15px;
+    font-size: 20px;
+}
+
+.badge-icon.locked { background-color: #e5e7eb; color: #9ca3af; }
+.badge-icon.unlocked { background-color: #10b981; color: white; }
+
+/* تصميم نافذة الطوارئ/السؤال اليومي (Modal) */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal.hidden { display: none; }
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-success {
+    background: #10b981; color: white; flex: 1; padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;
+}
+
+.btn-danger {
+    background: #ef4444; color: white; flex: 1; padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;
+}
+
+textarea {
+    width: 100%; margin-top: 15px; padding: 10px; border-radius: 8px; border: 1px solid #ccc; font-family: 'Cairo'; resize: none;
+}
+
+.btn-submit-fail, .btn-close {
+    width: 100%; background: #374151; color: white; padding: 12px; border: none; border-radius: 8px; margin-top: 15px; cursor: pointer;
+}
+
+.message-box {
+    margin-top: 20px; padding: 15px; border-radius: 8px; font-weight: bold;
+}
+
+.message-success { background: #d1fae5; color: #065f46; }
+.message-support { background: #fee2e2; color: #991b1b; }
+
+/* توافق مع الموبايل */
+@media (max-width: 600px) {
+    .dashboard-grid { grid-template-columns: 1fr; }
+    .achievements-row { grid-column: span 1; }
+}
